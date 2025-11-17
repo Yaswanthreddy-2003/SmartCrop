@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block body_class %}bg-gradient-primary text-gray-900 flex flex-col min-h-screen{% endblock %}
+{% block content %}
+<div class="max-w-5xl mx-auto">
+  <header class="bg-white rounded p-6 shadow mb-6">
+    <h1 class="text-3xl font-bold">{% trans "Welcome to Smart Crop Advisor" %}</h1>
+    <p class="text-gray-600 mt-2">
+      {% trans "AI-assisted suggestions for crop, fertilizer, pest detection and weather-aware decisions." %}
+    </p>
+  </header>
+
+  <div class="grid gap-6 md:grid-cols-3">
+    <div class="p-4 bg-white rounded shadow">
+      <h2 class="font-bold">{% trans "Crop Recommendation" %}</h2>
+      <p class="text-sm text-gray-600">{% trans "Get crop suggestions based on soil and season." %}</p>
+      <a href="/crop/" class="text-green-600">{% trans "Try now →" %}</a>
+    </div>
+    <div class="p-4 bg-white rounded shadow">
+      <h2 class="font-bold">{% trans "Fertilizer Advisor" %}</h2>
+      <p class="text-sm text-gray-600">{% trans "Input NPK values for fertilizer suggestions." %}</p>
+      <a href="/fertilizer/" class="text-green-600">{% trans "Try now →" %}</a>
+    </div>
+    <div class="p-4 bg-white rounded shadow">
+      <h2 class="font-bold">{% trans "Pest Detection" %}</h2>
+      <p class="text-sm text-gray-600">{% trans "Upload a leaf image for quick detection." %}</p>
+      <a href="/pest/" class="text-green-600">{% trans "Try now →" %}</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

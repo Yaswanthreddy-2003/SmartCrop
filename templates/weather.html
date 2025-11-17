@@ -1,0 +1,30 @@
+{% extends 'base.html' %} {% block content %}
+<div class="max-w-xl mx-auto">
+  <h1 class="text-2xl font-bold mb-4">Weather Advisory</h1>
+  <div class="form-card">
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-row">
+        <label class="form-label" for="id_city">City</label>
+        <div class="relative">
+          <input id="id_city" type="text" name="city" class="form-control" value="Delhi" />
+          <button type="button" onclick="voiceInput.startFor('input[name=city]')" class="absolute right-2 top-2 text-gray-600" aria-label="Start voice input for city">🎙</button>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">Get Weather Advice</button>
+      </div>
+    </form>
+
+    {% if weather %}
+    <div class="mt-4 p-4 bg-gray-50 rounded">
+      <p>Temp: {{ weather.temp }} °C</p>
+      <p>Humidity: {{ weather.humidity }}%</p>
+      <p>Rain (mm): {{ weather.rain }}</p>
+      <div class="mt-2">Advice: {{ advice }}</div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

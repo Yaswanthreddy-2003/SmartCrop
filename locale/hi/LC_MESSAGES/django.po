@@ -1,0 +1,59 @@
+# Hindi translations placeholder
+msgid ""
+msgstr ""
+"Project-Id-Version: SmartCrop\n"
+"PO-Revision-Date: 2025-01-01 12:00+0000\n"
+"Language: hi\n"
+
+# Placeholder translations
+
+msgid "Smart Crop Advisor"
+msgstr "स्मार्ट क्रॉप सलाहकार"
+
+msgid "Home"
+msgstr "होम"
+
+msgid "Crop"
+msgstr "फसल"
+
+msgid "Fertilizer"
+msgstr "उर्वरक"
+
+msgid "Pest"
+msgstr "कीट"
+
+msgid "Weather"
+msgstr "मौसम"
+
+msgid "Dashboard"
+msgstr "डैशबोर्ड"
+
+msgid "About"
+msgstr "हमारे बारे में"
+
+msgid "Welcome to Smart Crop Advisor"
+msgstr "स्मार्ट क्रॉप सलाहकार में आपका स्वागत है"
+
+msgid "AI-assisted suggestions for crop, fertilizer, pest detection and weather-aware decisions."
+msgstr "फसल, उर्वरक, कीट पहचान और मौसम-जानकारी से जुड़े निर्णयों के लिए एआई-सहायता सुझाव।"
+
+msgid "Crop Recommendation"
+msgstr "फसल सिफारिश"
+
+msgid "Get crop suggestions based on soil and season."
+msgstr "मिट्टी और मौसम के आधार पर फसल सुझाव प्राप्त करें।"
+
+msgid "Try now →"
+msgstr "अब प्रयास करें →"
+
+msgid "Fertilizer Advisor"
+msgstr "उर्वरक सलाहकार"
+
+msgid "Input NPK values for fertilizer suggestions."
+msgstr "उर्वरक सुझावों के लिए NPK मान दर्ज करें।"
+
+msgid "Pest Detection"
+msgstr "कीट पहचान"
+
+msgid "Upload a leaf image for quick detection."
+msgstr "त्वरित पहचान के लिए पत्ती की छवि अपलोड करें।"

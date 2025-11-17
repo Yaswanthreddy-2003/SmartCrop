@@ -1,0 +1,352 @@
+/* Placeholder CSS — Tailwind is used via CDN for layout. */
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+}
+
+:root {
+  /* Refined professional palette */
+  --gradient-1: linear-gradient(90deg, #ff7a88 0%, #ffb38a 50%, #ffd9b3 100%);
+  --gradient-2: linear-gradient(
+    90deg,
+    #2b6cb0 0%,
+    #06b6d4 100%
+  ); /* cool blue-teal */
+  --gradient-accent: linear-gradient(
+    90deg,
+    #ff7a59 0%,
+    #ffb199 100%
+  ); /* warm CTA accent */
+  --card-bg: rgba(255, 255, 255, 0.96);
+  /* Form background variants */
+  --form-bg-muted: rgba(250, 244, 240, 0.96); /* warm muted */
+  --form-bg-accent: rgba(255, 244, 238, 0.98); /* subtle peach */
+  --form-bg-cool: rgba(240, 249, 255, 0.96); /* cool bluish */
+  --form-border-accent: rgba(201, 81, 92, 0.12);
+  --link-color: #c94860; /* darker coral for links */
+  --radius-lg: 0.75rem;
+}
+
+/* Gradient background utilities */
+.bg-gradient-primary {
+  background-color: #ff6a88; /* fallback */
+  background-image: var(--gradient-1) !important;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.bg-gradient-secondary {
+  background-color: #0f172a;
+  background-image: var(--gradient-2) !important;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+/* Button styles */
+.btn-primary {
+  background-image: var(--gradient-accent);
+  color: white;
+  border: none;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 30px rgba(16, 24, 40, 0.12);
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+.btn-primary,
+.btn-primary * {
+  color: white !important;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(16, 24, 40, 0.14);
+}
+
+/* Heading gradient text */
+.gradient-text {
+  background: var(--gradient-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Navbar: use primary gradient for strong visibility */
+.nav-glass {
+  background-color: #ff7a88; /* fallback */
+  background-image: var(--gradient-1);
+  background-size: cover;
+  background-repeat: no-repeat;
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(2, 6, 23, 0.06);
+  box-shadow: 0 8px 30px rgba(16, 24, 40, 0.06);
+  color: white;
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+.nav-glass a {
+  color: rgba(255, 255, 255, 0.92);
+}
+.nav-brand {
+  font-weight: 600;
+  color: white;
+}
+
+/* Ensure controls inside the nav are readable when the nav is gradient */
+nav.nav-glass .lang-select,
+nav.nav-glass #bg-toggle {
+  background: rgba(255, 255, 255, 0.95);
+  color: #0b1220;
+}
+nav.nav-glass .lang-select:hover,
+nav.nav-glass #bg-toggle:hover {
+  box-shadow: 0 8px 20px rgba(2, 6, 23, 0.08);
+}
+
+/* Footer subtle, centered and lightly tinted */
+.footer-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0),
+    rgba(15, 23, 42, 0.02)
+  );
+  color: #94a3b8;
+}
+
+/* Compact language selector and toggle control */
+.lang-select {
+  /* Compact control style used for language select and the background toggle.
+     Make it visible on both light and gradient nav backgrounds. */
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  border: 1px solid rgba(2, 6, 23, 0.08);
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.375rem;
+  box-shadow: 0 6px 14px rgba(2, 6, 23, 0.06);
+  font-size: 0.875rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  z-index: 50;
+}
+
+/* Slightly smaller select inside compact control */
+.lang-select select {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+}
+
+/* Ensure nav/footer links inherit the proper color */
+nav,
+footer {
+  color: inherit;
+}
+nav a,
+footer a {
+  color: inherit;
+}
+
+/* Logo sizing in nav */
+.logo-img {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+}
+
+/* When user disables background, hide the decorative ::before and stop animation */
+/* Overlay fade animation: transition opacity for smooth show/hide */
+body::before {
+  transition: opacity 360ms cubic-bezier(0.2, 0.8, 0.2, 1), transform 600ms ease;
+  /* ensure decorative overlay stays non-interactive */
+  pointer-events: none;
+}
+body.bg-disabled::before {
+  opacity: 0 !important;
+  transform: scale(0.998);
+}
+/* Respect reduced motion preference */
+body.prefers-reduced-motion::before {
+  transition: none !important;
+}
+
+/* Note: overlay visibility is controlled by `.bg-disabled` so toggle works consistently */
+
+/* Slight glass effect for main container */
+.main-glass {
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  border: 1px solid rgba(2, 6, 23, 0.04);
+  box-shadow: 0 8px 40px rgba(2, 6, 23, 0.06);
+}
+
+/* Make links inside content use a warmed accent instead of default green */
+.main-glass a,
+.main-glass .text-green-600 {
+  color: var(--link-color) !important;
+}
+.main-glass a:hover {
+  color: #992b50 !important;
+}
+
+/* Footer: soft sunset tint to match navbar without overpowering */
+.footer-glass {
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0),
+    rgba(255, 179, 140, 0.06)
+  );
+}
+
+/* Compact toggle button */
+.lang-select {
+  font-size: 0.875rem;
+}
+
+/* Responsive tuning */
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary {
+    transition: none;
+  }
+}
+
+/* -----------------------------------
+   Form styling (site-wide)
+   Apply these classes to forms to get a consistent, modern appearance.
+   - Use `.form-card` to wrap a form in a subtle card
+   - Use `.form-row` for label + control grouping
+   - Use `.form-label`, `.form-control`, `.form-help`, `.form-error`
+------------------------------------ */
+
+.form-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(2, 6, 23, 0.04);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  box-shadow: 0 8px 30px rgba(2, 6, 23, 0.04);
+}
+
+/* Form background variants */
+.form-card--muted {
+  background: var(--form-bg-muted);
+  border-color: rgba(2, 6, 23, 0.04);
+}
+.form-card--accent {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 242, 235, 0.98),
+    var(--form-bg-accent)
+  );
+  border: 1px solid var(--form-border-accent);
+}
+.form-card--cool {
+  background: var(--form-bg-cool);
+  border-color: rgba(6, 78, 120, 0.04);
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.form-label {
+  font-size: 0.95rem;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.form-help {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.form-error {
+  font-size: 0.85rem;
+  color: #b91c1c;
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  background: white;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  font-size: 0.95rem;
+  color: #0b1220;
+  transition: box-shadow 0.12s ease, border-color 0.12s ease,
+    transform 0.12s ease;
+
+  /* Muted control background useful for forms within tinted cards */
+  .form-control--muted {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(2, 6, 23, 0.06);
+  }
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: rgba(201, 81, 92, 0.9);
+  box-shadow: 0 6px 18px rgba(201, 81, 92, 0.08),
+    0 0 0 4px rgba(255, 186, 166, 0.14);
+  transform: translateY(-1px);
+}
+
+textarea.form-control {
+  min-height: 120px;
+  resize: vertical;
+}
+
+select.form-control {
+  padding-right: 2.5rem; /* give space for dropdown caret */
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 0.25rem;
+}
+
+.file-input {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.file-preview {
+  max-width: 96px;
+  max-height: 64px;
+  object-fit: contain;
+  border-radius: 6px;
+  border: 1px solid rgba(2, 6, 23, 0.04);
+  background: rgba(255, 255, 255, 0.9);
+  padding: 4px;
+}
+
+/* Small helpers for inline labels/controls */
+.form-inline {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* Style default submit/reset buttons to match btn-primary */
+button[type="submit"].btn-primary,
+input[type="submit"].btn-primary {
+  padding: 0.6rem 1.1rem;
+}
+
+/* Responsive tweaks */
+@media (max-width: 640px) {
+  .form-actions {
+    justify-content: stretch;
+    flex-direction: column-reverse;
+    gap: 0.5rem;
+  }
+}

@@ -1,0 +1,106 @@
+{% extends 'base.html' %} {% block content %}
+<div class="max-w-4xl mx-auto bg-white p-6 rounded shadow">
+  <h1 class="text-2xl font-bold mb-4">Dashboard</h1>
+  <div class="grid md:grid-cols-3 gap-4">
+    <div class="p-4 bg-gray-50 rounded">
+      <h3 class="font-semibold">Quick Actions</h3>
+      <ul class="text-sm mt-2">
+        <li><a href="/crop/" class="text-green-600">Crop Recommendation</a></li>
+        <li>
+          <a href="/fertilizer/" class="text-green-600">Fertilizer Advisor</a>
+        </li>
+        <li>
+          <a href="{% url 'advisory:admin_stats' %}" class="text-indigo-600"
+            >Admin Stats</a
+          >
+        </li>
+        <li><a href="/pest/" class="text-green-600">Pest Detection</a></li>
+      </ul>
+    </div>
+    <div class="p-4 bg-gray-50 rounded md:col-span-2">
+      <h3 class="font-semibold">Latest AI Note</h3>
+      <p class="text-sm mt-2">
+        Use the AI tools to analyze soil, pest images, and weather to get
+        actionable advice in local languages.
+      </p>
+    </div>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-4 mt-6">
+    <div class="col-span-2 bg-white p-4 rounded shadow">
+      <h2 class="font-bold">Field Overview</h2>
+      <p class="text-sm text-gray-600">Quick statistics and AI insights.</p>
+    </div>
+    <div class="bg-white p-4 rounded shadow">
+      <h3 class="font-bold">Recent Alerts</h3>
+      <ul class="text-sm text-gray-600">
+        <li>No alerts</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-4 mt-6">
+    <div class="col-span-2 bg-white p-4 rounded shadow">
+      <h3 class="font-bold mb-2">Recent Contacts</h3>
+      {% if recent_contacts %}
+      <ul class="divide-y">
+        {% for c in recent_contacts %}
+        <li class="py-2">
+          <div class="text-sm font-semibold">{{ c.name }}</div>
+          <div class="text-xs text-gray-600">
+            {{ c.email }} — {{ c.created_at|date:'SHORT_DATETIME_FORMAT' }}
+          </div>
+          <div class="mt-1 text-sm">{{ c.message }}</div>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="text-sm text-gray-600">
+        No demo contacts found. Run <code>manage.py load_sample_data</code>
+      </p>
+      {% endif %}
+    </div>
+
+    <div class="bg-white p-4 rounded shadow">
+      <h3 class="font-bold mb-2">Sample Uploads</h3>
+      {% if images %}
+      <div class="grid grid-cols-3 gap-2">
+        {% for img in images %}
+        <div class="p-1 bg-gray-50 rounded">
+          <img
+            src="{{ img }}"
+            alt="sample"
+            class="w-full h-20 object-contain"
+          />
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="text-sm text-gray-600">
+        No sample uploads. Run <code>manage.py load_sample_data</code>
+      </p>
+      {% endif %}
+      <h4 class="font-semibold mt-4">Models</h4>
+      <ul class="text-sm text-gray-600">
+        {% for name, ok in models.items %}
+        <li>
+          {{ name }}: {% if ok %}<span class="text-green-600">available</span>{%
+          else %}<span class="text-red-600">missing</span>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% if request.user.is_staff %}
+      <form method="post" action="{% url 'advisory:clear_demo' %}" onsubmit="return confirm('Clear demo uploaded files and demo contacts? This cannot be undone.');" class="mt-4 form-card">
+        {% csrf_token %}
+        <div class="form-row">
+          <p class="text-sm text-gray-600">This will remove demo uploaded files and demo contact rows.</p>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Clear Demo Data</button>
+        </div>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

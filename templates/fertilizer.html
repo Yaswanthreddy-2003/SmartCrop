@@ -1,0 +1,40 @@
+{% extends 'base.html' %} {% block content %}
+<div class="max-w-xl mx-auto">
+  <h1 class="text-2xl font-bold mb-4">Fertilizer Advisor</h1>
+  <div class="form-card">
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-row">
+        <label class="form-label" for="id_nitrogen">Nitrogen</label>
+        <input id="id_nitrogen" type="number" name="nitrogen" class="form-control" />
+      </div>
+
+      <div class="form-row">
+        <label class="form-label" for="id_phosphorus">Phosphorus</label>
+        <input id="id_phosphorus" type="number" name="phosphorus" class="form-control" />
+      </div>
+
+      <div class="form-row">
+        <label class="form-label" for="id_potassium">Potassium</label>
+        <input id="id_potassium" type="number" name="potassium" class="form-control" />
+      </div>
+
+      <div class="form-row">
+        <label class="form-label" for="id_crop">Crop</label>
+        <div class="relative">
+          <input id="id_crop" type="text" name="crop" class="form-control" />
+          <button type="button" onclick="voiceInput.startFor('input[name=crop]')" class="absolute right-2 top-2 text-gray-600" aria-label="Start voice input for crop">🎙</button>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">Analyze</button>
+      </div>
+    </form>
+
+    {% if result %}
+    <div class="mt-4 p-4 bg-gray-50 rounded">{{ result }}</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

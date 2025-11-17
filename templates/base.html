@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+{% load static %}
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart Crop Advisor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <link
+      rel="icon"
+      href="{% static 'images/favicon.svg' %}"
+      type="image/svg+xml"
+    />
+    <link rel="shortcut icon" href="{% static 'images/favicon.svg' %}" />
+    <style>
+      /* Layered decorative backgrounds with a subtle motion effect.
+         - Desktop: uses two layered SVGs for depth.
+         - Mobile: switches to a simpler mobile SVG for performance.
+      */
+      :root {
+        --bg-opacity: 0.08;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        /* multiple backgrounds: top layer first */
+        background-image: url("{% static 'images/background-2.svg' %}"),
+          url("{% static 'images/background.svg' %}");
+        background-repeat: no-repeat, no-repeat;
+        background-position: center top, center center;
+        background-size: cover, cover;
+        opacity: var(--bg-opacity);
+        z-index: -1;
+        pointer-events: none;
+      }
+
+      /* Gentle drifting of the first background layer to add subtle motion */
+      @keyframes bg-drift {
+        0% {
+          background-position: 40% 10%, center center;
+        }
+        50% {
+          background-position: 60% 15%, center center;
+        }
+        100% {
+          background-position: 40% 10%, center center;
+        }
+      }
+      body::before {
+        animation: bg-drift 18s ease-in-out infinite;
+      }
+
+      /* Use a simpler background for narrow viewports */
+      @media (max-width: 640px) {
+        body::before {
+          background-image: url("{% static 'images/background-mobile.svg' %}");
+          background-position: center top;
+          background-size: cover;
+          animation: none;
+          opacity: 0.09;
+        }
+      }
+    </style>
+  </head>
+  <body class="{% block body_class %}bg-gradient-primary text-gray-900 flex flex-col min-h-screen{% endblock %}">
+    <nav class="nav-glass p-4">
+      <div class="container mx-auto flex justify-between items-center">
+        <a href="/" class="nav-brand text-lg flex items-center">
+          <img
+            src="{% static 'images/logo.svg' %}"
+            alt="logo"
+            class="logo-img mr-3"
+          />
+          <span class="gradient-text">{% trans "Smart Crop Advisor" %}</span>
+        </a>
+        <div class="flex items-center space-x-4">
+          <a href="/" class="text-gray-500 hover:text-gray-900 text-sm">{% trans "Home" %}</a>
+          <a href="/crop/" class="text-gray-500 hover:text-gray-900 text-sm">{% trans "Crop" %}</a>
+          <a href="/fertilizer/" class="text-gray-500 hover:text-gray-900 text-sm">{% trans "Fertilizer" %}</a>
+          <a href="/pest/" class="text-gray-500 hover:text-gray-900 text-sm">{% trans "Pest" %}</a>
+          <a href="/weather/" class="text-gray-500 hover:text-gray-900 text-sm">{% trans "Weather" %}</a>
+          <a href="/dashboard/" class="text-gray-500 hover:text-gray-900 text-sm">{% trans "Dashboard" %}</a>
+          <a href="/about/" class="text-gray-500 hover:text-gray-900 text-sm">{% trans "About" %}</a>
+
+          <form action="/i18n/setlang/" method="post" class="inline">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.path }}">
+            <select
+              name="language"
+              onchange="this.form.submit()"
+              class="lang-select"
+            >
+              <option value="en" {% if LANGUAGE_CODE == 'en' %}selected{% endif %}>English</option>
+              <option value="hi" {% if LANGUAGE_CODE == 'hi' %}selected{% endif %}>हिन्दी</option>
+              <option value="te" {% if LANGUAGE_CODE == 'te' %}selected{% endif %}>తెలుగు</option>
+            </select>
+          </form>
+          <!-- quick reset link: sets language to English (or clear by ?lang=) -->
+          <a href="/set-default-language/?lang=en&next={{ request.path }}" class="text-sm text-gray-500 ml-2">Reset to English</a>
+        </div>
+      </div>
+    </nav>
+    <main class="container mx-auto p-6 flex-1">
+      <div class="main-glass">{% block content %}{% endblock %}</div>
+    </main>
+    <footer class="footer-glass p-6 mt-8">
+      <div class="container mx-auto text-center">© Smart Crop Advisor</div>
+    </footer>
+    <script src="{% static 'js/site_ui.js' %}"></script>
+    <script src="/static/js/voice_input.js"></script>
+  </body>
+</html>

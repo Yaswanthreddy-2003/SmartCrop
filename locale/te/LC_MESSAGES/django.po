@@ -1,0 +1,59 @@
+# Telugu translations placeholder
+msgid ""
+msgstr ""
+"Project-Id-Version: SmartCrop\n"
+"PO-Revision-Date: 2025-01-01 12:00+0000\n"
+"Language: te\n"
+
+# Placeholder translations
+
+msgid "Smart Crop Advisor"
+msgstr "స్మార్ట్ క్రాప్ సలహాదారు"
+
+msgid "Home"
+msgstr "హోమ్"
+
+msgid "Crop"
+msgstr "పంట"
+
+msgid "Fertilizer"
+msgstr "ఉర్వరకం"
+
+msgid "Pest"
+msgstr "కీటకాలు"
+
+msgid "Weather"
+msgstr "వాతావరణం"
+
+msgid "Dashboard"
+msgstr "డాష్‌బోర్డ్"
+
+msgid "About"
+msgstr "మా గురించి"
+
+msgid "Welcome to Smart Crop Advisor"
+msgstr "స్మార్ట్ క్రాప్ సలహాదారికి స్వాగతం"
+
+msgid "AI-assisted suggestions for crop, fertilizer, pest detection and weather-aware decisions."
+msgstr "పంట, ఉర్వరకం, కీట నిర్ధారణ మరియు వాతావరణ-సూచన నిర్ణయాలకై AI-సహాయ సూచనలు."
+
+msgid "Crop Recommendation"
+msgstr "పంట సిఫారసులు"
+
+msgid "Get crop suggestions based on soil and season."
+msgstr "మృదా మరియు కాలానుసారంగా పంట సూచనలు పొందండి."
+
+msgid "Try now →"
+msgstr "ఇప్పుడే ప్రయత్నించండి →"
+
+msgid "Fertilizer Advisor"
+msgstr "ఉర్వరక సలహాదారు"
+
+msgid "Input NPK values for fertilizer suggestions."
+msgstr "ఉర్వరక సూచనల కోసం NPK విలువలు నమోదు చేయండి."
+
+msgid "Pest Detection"
+msgstr "కీట నిర్ధారణ"
+
+msgid "Upload a leaf image for quick detection."
+msgstr "త్వరిత గుర్తింపుకు ఆకు చిత్రం అప్లోడ్ చేయండి."
